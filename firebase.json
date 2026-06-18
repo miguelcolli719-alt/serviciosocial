@@ -1,1 +1,39 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"sismosapp-3a8f5","appId":"1:3108311946:android:2247e298b915af97436e73","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"sismosapp-3a8f5","configurations":{"android":"1:3108311946:android:2247e298b915af97436e73","ios":"1:3108311946:ios:a4a3f693a8d75b21436e73","macos":"1:3108311946:ios:a4a3f693a8d75b21436e73","web":"1:3108311946:web:76d374c4f98ad217436e73","windows":"1:3108311946:web:b9f76a78a9fe923c436e73"}}}}}}
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "sismosapp-3a8f5",
+          "appId": "1:3108311946:android:2247e298b915af97436e73",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "sismosapp-3a8f5",
+          "configurations": {
+            "android": "1:3108311946:android:2247e298b915af97436e73",
+            "ios": "1:3108311946:ios:a4a3f693a8d75b21436e73",
+            "macos": "1:3108311946:ios:a4a3f693a8d75b21436e73",
+            "web": "1:3108311946:web:76d374c4f98ad217436e73",
+            "windows": "1:3108311946:web:b9f76a78a9fe923c436e73"
+          }
+        }
+      }
+    }
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "disallowLegacyRuntimeConfig": true,
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log",
+        "*.local"
+      ]
+    }
+  ]
+}

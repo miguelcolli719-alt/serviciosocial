@@ -1,6 +1,8 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:serviciosocial/controllers/home_controller.dart';
+import 'package:serviciosocial/controllers/notificacion_controller.dart';
 import 'package:serviciosocial/services/firebase_auth_service.dart';
 import 'package:serviciosocial/services/firestore_service.dart';
 
@@ -14,6 +16,7 @@ class AuthController extends GetxController {
   final Rx<Map<String, dynamic>?> _userDocument = Rx<Map<String, dynamic>?>(
     null,
   );
+  String? userPassword;
 
   bool get isFirstTime => _isFirstTime.value;
   bool get isLoggedIn => _isLoggedIn.value;
@@ -87,6 +90,7 @@ class AuthController extends GetxController {
       );
 
       if (result.success && result.user != null) {
+        userPassword = password;
         await FirestoreService.createUserDocument(
           uid: result.user!.uid,
           email: email,
@@ -94,6 +98,8 @@ class AuthController extends GetxController {
         );
         await Future.delayed(const Duration(milliseconds: 500));
         await _loadUserDocument(result.user!.uid);
+
+        await Get.find<NotificationController>().sincronizarToken();
       }
 
       return result;
@@ -114,7 +120,10 @@ class AuthController extends GetxController {
       );
 
       if (result.success && result.user != null) {
+        userPassword = password;
         await _loadUserDocument(result.user!.uid);
+
+        await Get.find<NotificationController>().sincronizarToken();
       }
 
       return result;
@@ -139,6 +148,11 @@ class AuthController extends GetxController {
     _isLoading.value = true;
     try {
       final result = await FirebaseAuthService.signOut();
+      if (Get.isRegistered<HomeController>()) {
+        Get.find<HomeController>().cancelarStreams();
+        Get.delete<HomeController>();
+      }
+      userPassword = null;
       return result;
     } finally {
       _isLoading.value = false;

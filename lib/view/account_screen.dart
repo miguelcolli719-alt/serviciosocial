@@ -25,7 +25,7 @@ class AccountScreen extends StatelessWidget {
         ),
         actions: [
           IconButton(
-            onPressed: () => Get.to(() => SettingsScreen()),
+            onPressed: () => Get.toNamed('/configuracion'),
             icon: Icon(Icons.settings_outlined),
             color: isDark ? Colors.white : Colors.black,
           ),
@@ -78,7 +78,7 @@ class AccountScreen extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           OutlinedButton(
-            onPressed: () => Get.to(() => const EditProfileScreen()),
+            onPressed: () => Get.toNamed('/editarpefil'),
             style: OutlinedButton.styleFrom(
               padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 12),
               side: BorderSide(color: isDark ? Colors.white70 : Colors.black12),
@@ -102,9 +102,7 @@ class AccountScreen extends StatelessWidget {
   Widget _buildMenuSection(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final MenuItems = [
-      {'icon': Icons.shopping_bag_outlined, 'title': 'My orders'},
-      {'icon': Icons.location_on_outlined, 'title': 'Shipping Addresss'},
-      {'icon': Icons.help_outlined, 'title': 'Help Center'},
+      {'icon': Icons.shopping_bag_outlined, 'title': 'Mis sensores'},
       {'icon': Icons.logout_outlined, 'title': 'Logout'},
     ];
     return Padding(
@@ -145,8 +143,9 @@ class AccountScreen extends StatelessWidget {
               onTap: () {
                 if (item['title'] == 'Logout') {
                   _showLogoutDialog(context);
-                } else if (item['title'] == 'My orders') {
+                } else if (item['title'] == 'Mis sensores') {
                   // Navegar a my orders
+                  Get.toNamed('/mis-sensores');
                 } else if (item['title'] == 'Shopping Address') {
                   // navegar a shopping
                 } else if (item['title'] == 'Help Center') {
@@ -243,7 +242,7 @@ class AccountScreen extends StatelessWidget {
                             backgroundColor: Colors.green,
                             colorText: Colors.white,
                           );
-                          Get.off(() => SigninScreen());
+                          Get.offAllNamed('/login');
                         } else {
                           Get.snackbar(
                             'Error',

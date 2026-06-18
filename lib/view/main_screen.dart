@@ -28,7 +28,6 @@ class MainScreen extends StatelessWidget {
               children: const [
                 HomeScreen(),
                 HistorialScreen(),
-                DetallesScreen(),
                 AccountScreen(),
               ],
             ),

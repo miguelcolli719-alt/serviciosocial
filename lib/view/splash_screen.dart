@@ -25,9 +25,9 @@ class _SplashScreenState extends State<SplashScreen> {
     await Future.delayed(const Duration(milliseconds: 2500));
 
     if (authController.isLoggedIn) {
-      Get.off(() => const MainScreen());
+      Get.offAllNamed('/main');
     } else {
-      Get.off(() => SigninScreen());
+      Get.offAllNamed('/login');
     }
   }
 
@@ -104,7 +104,7 @@ class _SplashScreenState extends State<SplashScreen> {
                     child: Column(
                       children: [
                         Text(
-                          "SISMOS",
+                          "QSENSE",
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 32,
@@ -113,7 +113,7 @@ class _SplashScreenState extends State<SplashScreen> {
                           ),
                         ),
                         Text(
-                          "APP",
+                          "CORE",
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 32,

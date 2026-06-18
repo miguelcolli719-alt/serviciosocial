@@ -23,104 +23,106 @@ class SignUpScreen extends StatelessWidget {
         child: Column(
           children: [
             _buildHeader(context),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Text(
-                    'Crea tu cuenta',
-                    style: AppTextStyle.withColor(
-                      AppTextStyle.h1,
-                      Theme.of(context).textTheme.bodyLarge!.color!,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  const SizedBox(height: 40),
-                  CustomTextfield(
-                    label: 'Nombre Completo',
-                    prefixIcon: Icons.person_outline_rounded,
-                    keyboardType: TextInputType.name,
-                    controller: _nameController,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Ingrese su nombre';
-                      }
-                      return null;
-                    },
-                  ),
-                  const SizedBox(height: 18),
-                  CustomTextfield(
-                    label: 'Email',
-                    prefixIcon: Icons.mail_outline_rounded,
-                    keyboardType: TextInputType.emailAddress,
-                    controller: _emailController,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Ingrese su correo';
-                      }
-                      if (!GetUtils.isEmail(value)) {
-                        return 'Ingrese un email valido';
-                      }
-                      return null;
-                    },
-                  ),
-                  const SizedBox(height: 18),
-                  CustomTextfield(
-                    label: 'Contraseña',
-                    prefixIcon: Icons.lock_outline_rounded,
-                    keyboardType: TextInputType.visiblePassword,
-                    isPassword: true,
-                    controller: _passwordController,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Ingrese su contraseña';
-                      }
-                      return null;
-                    },
-                  ),
-                  const SizedBox(height: 18),
-                  CustomTextfield(
-                    label: 'Confirmar Contraseña',
-                    prefixIcon: Icons.lock_outline_rounded,
-                    keyboardType: TextInputType.visiblePassword,
-                    isPassword: true,
-                    controller: _confirmpasswordController,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Ingrese su contraseña';
-                      }
-                      if (value != _passwordController.text) {
-                        return 'La contraseña no coincide';
-                      }
-                      return null;
-                    },
-                  ),
-                  const SizedBox(height: 12),
-                  _buildLoginButton(context),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        '¿Ya tienes cuenta?',
-                        style: AppTextStyle.withColor(
-                          AppTextStyle.buttonSmall,
-                          isDark ? Colors.grey[400]! : Colors.grey[600]!,
-                        ),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Text(
+                      'Crea tu cuenta',
+                      style: AppTextStyle.withColor(
+                        AppTextStyle.h1,
+                        Theme.of(context).textTheme.bodyLarge!.color!,
                       ),
-                      TextButton(
-                        onPressed: () => Get.to(() => SigninScreen()),
-                        child: Text(
-                          'Inicia Sesion',
+                    ),
+                    const SizedBox(height: 8),
+                    const SizedBox(height: 40),
+                    CustomTextfield(
+                      label: 'Nombre Completo',
+                      prefixIcon: Icons.person_outline_rounded,
+                      keyboardType: TextInputType.name,
+                      controller: _nameController,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Ingrese su nombre';
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: 18),
+                    CustomTextfield(
+                      label: 'Email',
+                      prefixIcon: Icons.mail_outline_rounded,
+                      keyboardType: TextInputType.emailAddress,
+                      controller: _emailController,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Ingrese su correo';
+                        }
+                        if (!GetUtils.isEmail(value)) {
+                          return 'Ingrese un email valido';
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: 18),
+                    CustomTextfield(
+                      label: 'Contraseña',
+                      prefixIcon: Icons.lock_outline_rounded,
+                      keyboardType: TextInputType.visiblePassword,
+                      isPassword: true,
+                      controller: _passwordController,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Ingrese su contraseña';
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: 18),
+                    CustomTextfield(
+                      label: 'Confirmar Contraseña',
+                      prefixIcon: Icons.lock_outline_rounded,
+                      keyboardType: TextInputType.visiblePassword,
+                      isPassword: true,
+                      controller: _confirmpasswordController,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Ingrese su contraseña';
+                        }
+                        if (value != _passwordController.text) {
+                          return 'La contraseña no coincide';
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: 12),
+                    _buildLoginButton(context),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          '¿Ya tienes cuenta?',
                           style: AppTextStyle.withColor(
                             AppTextStyle.buttonSmall,
-                            Theme.of(context).primaryColor,
+                            isDark ? Colors.grey[400]! : Colors.grey[600]!,
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                ],
+                        TextButton(
+                          onPressed: () => Get.toNamed('/login'),
+                          child: Text(
+                            'Inicia Sesion',
+                            style: AppTextStyle.withColor(
+                              AppTextStyle.buttonSmall,
+                              Theme.of(context).primaryColor,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
           ],
@@ -172,7 +174,7 @@ class SignUpScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  'SismoApp',
+                  'QSenseCore',
                   style: AppTextStyle.withColor(
                     AppTextStyle.h2,
                     Theme.of(context).textTheme.bodyLarge!.color!,
@@ -315,7 +317,7 @@ class SignUpScreen extends StatelessWidget {
           backgroundColor: Colors.green,
           colorText: Colors.white,
         );
-        Get.offAll(() => const MainScreen());
+        Get.offAllNamed('/main');
       } else {
         Get.snackbar(
           'Error',

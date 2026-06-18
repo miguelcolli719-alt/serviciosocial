@@ -23,10 +23,6 @@ class CustomBottomNavbar extends StatelessWidget {
             label: 'Historial',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.description_outlined),
-            label: 'Detalles',
-          ),
-          BottomNavigationBarItem(
             icon: Icon(Icons.person_outlined),
             label: 'Configuracion',
           ),
